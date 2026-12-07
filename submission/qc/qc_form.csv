@@ -1,0 +1,55 @@
+layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
+A,A1,g01-c1,,pass,,"reports/after: 0 error; states.csv đủ 480 frame, giá trị trong enum",P1,2026-12-07,68483fe04394
+A,A2,g01-c1,,pass,,"half ở 16-17, 34-35, 190-192, 196-198, 230-248, 277, 294-296; closed 18-33, 278-293, 468-479; đối chiếu từng frame",P1,2026-12-07,68483fe04394
+A,A3,g01-c1,,n/a,,c1 không có kính/khẩu trang,P1,2026-12-07,68483fe04394
+A,A4,g01-c1,,pass,,"modality=synthetic_rgb theo clips.csv, không gọi là NIR",P1,2026-12-07,68483fe04394
+A,A5,g01-c1,,pass,EYE_AGGREGATE_MISMATCH-4a024fd66c,140-147 unknown+asymmetric; 468-479 partial_event; can_review bật,P1,2026-12-07,68483fe04394
+A,A6,g01-c1,,pass,BAD_GROUP-2557fb768f,"4 ảnh: 1 face + 7 cụm cùng group, đủ 50 ID; đã sửa group f143/f292/c1r",P1,2026-12-07,68483fe04394
+A,A7,g01-c1,,pass,,"overlap c1-r2: 150/150 điểm trong dung sai, NME 0.008",P1,2026-12-07,68483fe04394
+A,A8,g01-c1,,pass,MISSING_DRIVER-d6f89d4e65,"role=driver, driver_id=drv-g01 (đã điền), perm-synth-0001",P1,2026-12-07,68483fe04394
+B,B1,g01-c1,,pass,,mọi event trong 0-479,P1,2026-12-07,68483fe04394
+B,B2,g01-c1,,pass,EVENT_DURATION-8fa30daade,"eyes_closed 18-33, 278-293 = 16 frame; yawn 331-359 = 29 frame => false; chớp 190-198 => false",P1,2026-12-07,68483fe04394
+B,B3,g01-c1,,pass,EVENT_STATE_CONFLICT-5389c612e0,"true tại start, false tại end+1 (34, 294); khớp c1-r2 start/end err = 0",P1,2026-12-07,68483fe04394
+B,B4,g01-c1,,pass,EVENT_DURATION-45dfd03c9a,"bỏ 3 event thừa (140-147, 190-198, yawn 29 frame); c1-r2 TP=2 FP=0 FN=0",P1,2026-12-07,68483fe04394
+B,B5,g01-c1,,pass,,không chồng event cùng loại; đã Save và export lại exports/after,P1,2026-12-07,68483fe04394
+B,B6,g01-c1,,pass,EVENT_DURATION-af1e991e14,468-479 chạm cuối clip: true + partial_event => pending,P1,2026-12-07,68483fe04394
+B,B7,g01-c1,,pass,,"events.csv từ exports/after, guideline dms-lab-v1.1",P1,2026-12-07,68483fe04394
+A,A6,g01-c1r,,pass,BAD_GROUP-77b83def2d,"group 4, face_uid sửa thành g01-c1r-drv, 50 ID; bên khuất outside+pose",P1,2026-12-07,68483fe04394
+A,A7,g01-c1r,,pass,,mặt nghiêng; điểm bên thấy được đặt trên viền mắt/môi/mũi,P1,2026-12-07,68483fe04394
+A,A8,g01-c1r,,pass,,"role=driver, lapa-licence-teaching",P1,2026-12-07,68483fe04394
+A,A1,g01-c2,,pass,,"reports/after: 0 error; 480 frame, outside 118-125 khi quay đầu ra sau",P1,2026-12-07,68483fe04394
+A,A2,g01-c2,,fail,,"376-399: mí như frame 0 (open) nhưng gán half; confirmed, chưa sửa",P1,2026-12-07,68483fe04394
+A,A3,g01-c2,,n/a,,c2 không có kính/khẩu trang,P1,2026-12-07,68483fe04394
+A,A4,g01-c2,,pass,,"modality=simulated_gray, không gọi là NIR",P1,2026-12-07,68483fe04394
+A,A5,g01-c2,,pass,,"unknown có review_reason (ambiguous_target), outside 118-125 khi quay đầu",P1,2026-12-07,68483fe04394
+A,A6,g01-c2,,pass,,4 ảnh: check 0 lỗi group/ID,P1,2026-12-07,68483fe04394
+A,A7,g01-c2,,pass,,check 0 lỗi cấu trúc; 4 ảnh có đủ 50 điểm,P1,2026-12-07,68483fe04394
+A,A8,g01-c2,,pass,,"role=driver, driver_id=drv-g01",P1,2026-12-07,68483fe04394
+B,B1,g01-c2,,pass,,không có event ngoài clip,P1,2026-12-07,68483fe04394
+B,B2,g01-c2,,pass,,không có event nào vượt ngưỡng; chớp 334-337 => false,P1,2026-12-07,68483fe04394
+B,B3,g01-c2,,pass,,không có event true,P1,2026-12-07,68483fe04394
+B,B4,g01-c2,,pass,,đoạn điện thoại 267-295 chỉ 29 frame nên không có phone event; không thừa event,P1,2026-12-07,68483fe04394
+B,B5,g01-c2,,pass,,không chồng event,P1,2026-12-07,68483fe04394
+B,B6,g01-c2,,fail,,"267-295: thấy điện thoại nhưng gaze/phone_event=unknown, đúng ra gaze=phone, phone_event=false; confirmed, chưa sửa",P1,2026-12-07,68483fe04394
+B,B7,g01-c2,,pass,,events.csv từ exports/after,P1,2026-12-07,68483fe04394
+A,A6,g01-c2r,,pass,,check 0 lỗi group/ID,P1,2026-12-07,68483fe04394
+A,A7,g01-c2r,,pass,,check 0 lỗi; mặt theo tâm trong data/README,P1,2026-12-07,68483fe04394
+A,A8,g01-c2r,,pass,,"role=driver, lapa-licence-teaching",P1,2026-12-07,68483fe04394
+A,A1,g01-c3,,pass,,"reports/after: 0 error; 480 frame, 1 track",P1,2026-12-07,68483fe04394
+A,A2,g01-c3,,pass,,"half 14, 30-32; closed 15-29",P1,2026-12-07,68483fe04394
+A,A3,g01-c3,,pass,,"khẩu trang 70-99, 349-381 mouth=occluded; kính râm 217-246 eye=occluded; không đoán sau vật che",P1,2026-12-07,68483fe04394
+A,A4,g01-c3,,pass,,modality=synthetic_rgb,P1,2026-12-07,68483fe04394
+A,A5,g01-c3,,pass,,"occlusion ở mọi đoạn che, blur ở 127-135, can_review bật",P1,2026-12-07,68483fe04394
+A,A6,g01-c3,,pass,,"4 ảnh: 1 face + 7 cụm cùng group, 50 ID; outside có mask/sunglasses, occluded có hand",P1,2026-12-07,68483fe04394
+A,A7,g01-c3,,pass,VISIBILITY_MIN-bac52473f4,f170 mắt trái occluded (tay) vị trí ước lượng; flag là false_positive,P1,2026-12-07,68483fe04394
+A,A8,g01-c3,,pass,,"role=driver, driver_id=drv-g01",P1,2026-12-07,68483fe04394
+B,B1,g01-c3,,pass,,yawn 282-311 trong clip,P1,2026-12-07,68483fe04394
+B,B2,g01-c3,,pass,,closed 15-29 = 15 frame => eyes_closed false; yawn 282-311 = 30 frame => true,P1,2026-12-07,68483fe04394
+B,B3,g01-c3,,pass,,"yawn true tại 282, false tại 312",P1,2026-12-07,68483fe04394
+B,B4,g01-c3,,pass,,không thiếu/thừa event,P1,2026-12-07,68483fe04394
+B,B5,g01-c3,,pass,,không chồng event; đã lưu và export,P1,2026-12-07,68483fe04394
+B,B6,g01-c3,,pass,,yawn_event unknown dưới khẩu trang; eyes_closed_event unknown khi tay/kính râm che,P1,2026-12-07,68483fe04394
+B,B7,g01-c3,,pass,,events.csv từ exports/after,P1,2026-12-07,68483fe04394
+A,A6,g01-c3r,,pass,,"group 4, face_uid g01-c3r-drv, 50 ID",P1,2026-12-07,68483fe04394
+A,A7,g01-c3r,,pass,,"mặt tại tâm (343,394); điểm đặt theo ảnh phóng to",P1,2026-12-07,68483fe04394
+A,A8,g01-c3r,,pass,,"role=driver, lapa-licence-teaching",P1,2026-12-07,68483fe04394
