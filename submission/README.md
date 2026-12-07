@@ -21,10 +21,10 @@ python -m dms_lab prepare --manifest data/manifests/clips.csv --out data/prepare
 python -m dms_lab preflight --config config/lab.yaml --cvat on
 
 # 1. Tạo task trên CVAT của từng người (dry-run trước, rồi --apply)
-python -m dms_lab create-tasks --clips c1 --apply              # P1
-python -m dms_lab create-tasks --clips c3 --apply              # P1
-python -m dms_lab create-tasks --clips c2 --apply              # P2
-python -m dms_lab create-tasks --clips c1 --replica 2 --apply  # P2, gán độc lập
+python -m dms_lab create-tasks --clips c1 --apply              # Chu Thiên Phú
+python -m dms_lab create-tasks --clips c3 --apply              # Chu Thiên Phú
+python -m dms_lab create-tasks --clips c2 --apply              # Nguyễn Việt Anh
+python -m dms_lab create-tasks --clips c1 --replica 2 --apply  # Nguyễn Việt Anh, gán độc lập
 
 # 2. Lượt 1: export annotations-only, xoá <owner>/<assignee> trong ZIP, gom 6 ZIP rồi kiểm
 python -m dms_lab export --out exports/before
@@ -52,7 +52,7 @@ python -m dms_lab qc --form-template qc/qc_form.csv
 
 | Thành viên | Vai trò | Đóng góp |
 |---|---|---|
-| P1 · Chu Thiên Phú | Annotator c1, c3 · Data engineer · Reviewer · Report | Gán c1 và c3 (state + landmark); sửa 15 lỗi c1; gom và làm sạch ZIP; chạy normalize/check/compare/qc; review 17 flag và review chéo c2; phân xử c1 vs c1-r2; phiếu QC; report và README |
-| P2 | Annotator c2, c1-r2 độc lập | Gán c2 (state + landmark); gán độc lập c1-r2 (video + 3 ảnh tổng hợp) |
+| Chu Thiên Phú (2A202603114) | Annotator c1, c3 · Data engineer · Reviewer · Report | Gán c1 và c3 (state + landmark); sửa 15 lỗi c1; gom và làm sạch ZIP; chạy normalize/check/compare/qc; review 17 flag và review chéo c2; phân xử c1 vs c1-r2; phiếu QC; report và README |
+| Nguyễn Việt Anh (2A202603095) | Annotator c2, c1-r2 độc lập | Gán c2 (state + landmark); gán độc lập c1-r2 (video + 3 ảnh tổng hợp) |
 
 Nhóm 2 người: mỗi người gán 2 phần; người gán c1-r2 khác người gán c1 để giữ độc lập.
