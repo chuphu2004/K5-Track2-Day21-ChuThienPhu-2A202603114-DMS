@@ -1,5 +1,19 @@
 # Test results (run for real, 2026-11-30)
 
+## Chuẩn bị phần P2 g01 ngày 07/12/2026
+
+| Phần kiểm | Kết quả |
+|---|---|
+| `prepare` và `preflight --cvat off` | Cả 3 clip đều CFR 30, 480 frame. Preflight 24 kiểm tra, 0 FAIL, 0 WARN. |
+| `create-tasks` dry-run | `c2` dự kiến 1 task state và 1 task landmark 4 ảnh. `c1-r2` dự kiến 1 task state và 1 task landmark 3 ảnh. |
+| Fixture công khai `corrupt` | 8 issue ID khớp `expected.json`. Phiếu QC trống theo manifest g01 có 54 dòng. |
+| `python -m pytest -q` | 84 passed, 1 skipped khi chạy ngoài sandbox. Lượt trong sandbox có 10 test acquisition bị chặn bởi thư mục bảo vệ `/tmp/.git` do môi trường tạo. |
+| `python -m dms_lab demo rehearse --mode offline` | PASS với fixture synthetic. |
+| CVAT local | `GET /api/server/about` trả HTTP 200, phiên bản 2.84.0. Preflight có xác thực đạt 0 FAIL, 1 WARN vì phiên bản khác bản 2.75 đã kiểm thử trong lab. |
+| Task P2 trên CVAT local | Hai lượt `create-tasks --apply` theo xác nhận của P2 tạo đủ 4 task. Kiểm metadata: hai video đủ 480 frame, task landmark `c2` đúng 4 ảnh, `c1-r2` đúng 3 ảnh, job bao phủ toàn bộ frame. |
+| Hai ZIP overlap cuối | Chuẩn hóa với manifest gốc g01 được 480 frame, 150 điểm, 3 mặt và 0 lỗi chuẩn hóa. `check` có 0 blocker, 0 error và 1 cờ review `EVENT_DURATION` ở frame 468–479 vì sự kiện chạm cuối clip. |
+| Hai ZIP `c2` lượt before | Chuẩn hóa với manifest gốc g01 được 480 frame, 200 điểm và 4 mặt. `check` có 0 flag. Đã kiểm 16 điểm mắt của ảnh LaPa ở trạng thái `outside` với lý do `sunglasses`. |
+
 Machine: macOS 26 (Darwin 25.5, Apple Silicon). CVAT Community 2.75.1 (Docker, localhost:8080). No GPU.
 
 ## Kiểm lại sau khi sửa xác thực và rubric ngày 06/12/2026
